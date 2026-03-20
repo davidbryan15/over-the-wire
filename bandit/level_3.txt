@@ -1,0 +1,8 @@
+not much about this one, i ran `ll` found a file called:
+...hiding-from-you
+
+The file did not come up when running `ls` because it starts with a dot so linux interprets it as hidden
+
+running `ll` shows all files even hidden ones and i found it
+
+ran cat ./...hiding-from-you and it shows me pw

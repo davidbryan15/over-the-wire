@@ -1,0 +1,13 @@
+filename has spaces in it so needed to find a way
+
+Escape Characters
+I used cat ./--space{TAB} to fill out the filename and it added escape characters like `\`
+
+Input Redirection option
+I researched into how cat can take in a string?
+you can apparently use cat < "full name of file with spaces" which will redirect the file to cat for stdout
+
+Did not work:
+I also tried cat << "file name with spaces"
+ - but instead what this means is that we want to start reading from stdout and the final delimiter is anything within the quotes. So if we use this command we will have to type out `file name with spaces` for the listening to stop:w
+

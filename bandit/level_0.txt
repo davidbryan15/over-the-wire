@@ -1,0 +1,5 @@
+The biggest consideration here was using ssh and using a different port on the connection rather than 22. 
+
+ssh -p PORT username@domain_or_ip 
+
+cat README and get pw

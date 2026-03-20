@@ -1,0 +1,27 @@
+used `ll` to see dir, cd into inhere/
+
+then used `ll`, many files with same size
+
+I did a quick cat on one file to see what the lesson meant by human readable text and noticed file00 had unreadable writing due to some encoding scheme
+
+then I looked at the possible commands to see what I could use for the lesson
+
+I wondered if i had to use cat for all files to get the human readable text but that logic is subjective. What i think might be human readable is not concretely determined from a computer perspective.
+
+I also did not think the lesson wanted me to to cat every file, that would be pointles...
+
+i looked at `man find` to see if there was a way if the command would only look for files that only had human_readable text(whatever that currently means)
+
+I looked at `man file` and I saw `--mime-type` or `-i` which I knew i could _probably_ use but was not sure...
+
+I tried with 1 file using file -i -file01, didnt work because `-f` was being interpreted in the name of the file
+    - instead i used an absolute path of `file -i ./-file01` and that worked i can see the mime-type was `application/octet-stream`
+
+This helped me realize that there are specific types for information inside a file even though they may not have an extension that can be arbitrarily changed
+
+Now....it was time to findout how i can get all the mime-types of the files to see which one sticks out that is not an octet-stream. 
+
+Took some time of different keystrokes and I was able to find I can use astericks to specific all files in this directory, but that didn't work
+    - it was taking the `-f` of each filename as an arg and not as part of the name. this was interesting because before i pointed to just 1 file using an absolute path, see like 7 above (7k). then I tried `file -i -f ./*` which printed out all the mime-types for the files and i found the applicable file in plain text in -file07
+
+now i just need to cat that file and get the pw

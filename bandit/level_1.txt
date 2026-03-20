@@ -1,0 +1,24 @@
+lesson states one of the key commands to use is 'du' for estimating Disk Usage on the device
+
+I ran man du to see what i could use
+
+I used the -h for printing a size in human readable format, the lesson says to use du, maybe we can see which folder of file
+comes back with a size
+
+i noticed the file has a hyphen as a name, doing cat '-' does not work
+
+doing `cat -- '-'` does not work
+
+inspected dir using `ll`
+
+structure of output:
+[ type|permissions ] [ hardlinks ] [ Owner ] [ Group ] [ Size ] [ Modification Time ] [ Name ]
+
+I noticed the file hadd 33 of size and 1 hardlink so it had to be the file i was looking for based on lesson hints
+
+found out you can do a relative path like:
+`cat ./-`
+
+...this worked
+
+

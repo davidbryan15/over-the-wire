@@ -4,4 +4,28 @@ trying to find differents ways to use recursion with file and find commands
 
 ls, cat, and du are not entirely useful because too many directories and files to parse thru, need something more efficient
 
-file recursion worked with `file -i */**`
+file recursion works with `file -i */**` but i dont think this is the best option. The goal is to be efficient, need to see if we can use a one liner
+
+find command says it uses some parameters for tests during its query. 
+
+We can use the '!' for negation.
+
+Recusion is on by default with find
+
+*command used to find and confirm file:
+
+find {path} -type f ! -executable -size 1033c | xargs file
+
+*command used to get pw:
+
+find {path} -type f ! -executable -size 1033c | xargs cat
+
+-type specifies file, directory, link (f,d,l)
+! -executable says NOT and executable
+1033 comes with a 'c' suffix which is not on by default. it means bytes
+| pipe passes output into something else
+xargs allows us to take the output and pass it into file as parameters
+
+same concept but now using cat to read the pw
+
+

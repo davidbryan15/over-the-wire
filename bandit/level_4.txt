@@ -21,7 +21,11 @@ This helped me realize that there are specific types for information inside a fi
 
 Now....it was time to findout how i can get all the mime-types of the files to see which one sticks out that is not an octet-stream. 
 
-Took some time of different keystrokes and I was able to find I can use astericks to specific all files in this directory, but that didn't work
+Took some time of different keystrokes and I was able to find I can use astericks to specify all files in this directory, but that didn't work
     - it was taking the `-f` of each filename as an arg and not as part of the name. this was interesting because before i pointed to just 1 file using an absolute path, see like 7 above (7k). then I tried `file -i -f ./*` which printed out all the mime-types for the files and i found the applicable file in plain text in -file07
+
+-i param tells us to use a more readable mime type output, see man pages for example on this parameter
+
+-f -> i dont think this was needed, I used the command without it and it still worked using `file ./*`. It just told me which file was ASCII text
 
 now i just need to cat that file and get the pw

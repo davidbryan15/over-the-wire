@@ -1,0 +1,3 @@
+pretty easy, ive seen many many b64 encoded strings at work so when i FIRST did these challenges i would have had no idea, now i can spot it pretty clearly
+
+man base64 and use -d to decode the file, and pw was there

@@ -1,0 +1,21 @@
+for this one i know i had to use 'tr' command for translation
+
+we give it some criteria for translation and and a string to do the translation
+
+the challenge said that each letter was rotated 13 positions so immediately i thought of ROT13 even thought it was mentioned in the challenge as well
+
+I know i needed some way to represent each char with its 13th position representation. 
+
+I knew A was represented by N and B by O but how to i represent the rest of the letters after z because that is only half the alphabet. It seems as though i can concat the letters like so
+
+tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt
+
+chatgpt says that tr just does a charater replacement but if length of str array 1 is more than the character replacement you set then the last letter of the character replacement will be used, for example:
+
+tr 'ABCD' 'XYZ' < "ABCD"
+
+This will return XYZZ because we only pass 3 letters for substitution
+
+
+
+

@@ -1,0 +1,13 @@
+this level was odd, i knew how to ssh using a key but i didnt know how to get the key off the server
+
+
+i couldnt use scp because the ssh client was not listening on the standard port? tried 2220 but failed
+
+EDIT**
+I looked at the only blog that walks through all the levels and it told me how to use scp and the -p was wrong
+
+it is uppercase P => `scp -P 2220 hostname@ip:{remote path} {local path}`
+
+to SEND instead of pulling from the server the local file path needs to be in the beginning
+
+i ended up cat-ting the key and pasting it in a local file on my pc and then using ssh -i file bandit14 to get into the new level

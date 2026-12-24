@@ -1,0 +1,58 @@
+the data file is a string hex dump so it cats to stdout just fine
+
+challenge says 'hexdump of a file that has been repeatedly compressed'
+- this tells me that the hexdump needs to be converted back into its binary form, let me use xxd -r data.txt restored
+
+funny, last time i did this challenge i remember i explicitly used the extension in the name like restored.gz based on the magic number. Good thing to note that linux does not care about extensions, it cares about the binary. if the magic number is something, than that something is what the file is. 
+
+if we do 'file restored' then we see it is a gzip
+
+we can uncompress a gz with gunzip
+
+ahh, good to know, you cannot gunzip without the extension
+
+had to redo the xxd -r data.txt using restored.gz
+
+then used gunzip restored.gz
+
+this converted the file into restored (no extension)
+
+'file restored' now returns a bzip
+
+bunzip2 worked on 'restore' and created 'restore.out'
+
+'file restored.out' returns gzip
+
+ran 'mv restored.out restored.gz'
+
+ran 'gunzip restored.gz'
+
+ran 'file restored' after unzip, returns POSIX tar archive
+
+ran 'tar -xf data5.bin'
+
+ran 'file data6.bin' that came from tar command
+
+ran 'bunzip2 data6.bin'
+
+ran 'file data6.bin.out'
+
+ran another tar -xf data6.bin.out this then resulted in data8.bin
+
+file data8.bin returned a gzip
+
+ran mv data8.bin data8.gz
+
+ran gunzip data8.gz
+
+data8 is the result
+
+file data8 -> ASCII -> cat data8
+
+In conclusion, use gunzip, bunzip2, and tar to uncompress files. the extension could be confusing but file always reports based on the magic number. Once that is known we can uncompress until we get to a text file. 
+
+cat the file and the pw is there
+
+
+
+

@@ -1,0 +1,15 @@
+data.txt is a binary file
+
+cannot cat, 
+
+using file returns a 'data' means no magic number??
+
+i found the flag using xxd but need to find a way to be more efficent than just scrolling through the string
+
+i decided to use an offset in the command with a byte limit and a -c flag for number of columns so I can see the full pw in 1 line for copying rather than spread across 3 or 4 lines
+
+the hex file is separated by 16 bytes
+
+xxd -s 0x{some offset} -l {some_limit} -c {some col} {file}
+
+

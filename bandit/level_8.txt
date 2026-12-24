@@ -1,0 +1,11 @@
+for this it was pretty easy when I saw the 'uniq' command. 
+
+but the catch is that unless you sort the list the uniq command cannot properly count the field.
+
+uniq(confirmed) only counts consecutive rows as duplicates, not across an entire file. 
+
+command used:
+
+sort data.txt | uniq -c
+
+this was then easy to find which line was only printed once

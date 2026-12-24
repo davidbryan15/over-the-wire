@@ -1,0 +1,11 @@
+this one was pretty simple after taking time to read the find command docs
+
+i used find to add more tests for user and group and size and found the file in the returned list
+
+i used:
+
+find / -type f,d -user bandit7 -group bandit6 -size 33c
+
+we use / because the hint was 'somewhere on this server' so / is root lvl of file system
+
+this returned a lot of permission denied files which makes sense but it showed 1 file which i cat-ed and got the pw

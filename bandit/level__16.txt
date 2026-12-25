@@ -1,0 +1,27 @@
+I knew nmap was the tool when i saw we need to scan port ranges
+
+nmap is not very intuitive but it will take time to get an idea of what to use
+
+it takes a while so try to limit the scan, I waited a few minutes even with only 1k ports out of 65k
+
+i first did a port scan to see what was open
+
+using `nmap -p31000-32000 localhost`
+
+This came back quick but all services showed as unknown 
+
+i did a foor loop with the returned ports like: 
+
+    `for port in SOME_PORT SOME_PORT SOME_PORT; do echo {key} | nc localhost $port; done`
+
+I remember there were 5 ports and 3 out of 5 responses came back
+
+i remembered that the challenge said check for ssl services so some services in the loop should not work because nc command will not work i need ncat --ssl for ssl services
+
+I could just try each port again with --ssl but i knew there hahd to be a better way
+
+then i found out nmap uses the -sV option for detectingg services on open ports, this took a while to run
+
+    `nmap -sV -p31000-32000 localhost`
+
+this returned not only ports but also services, 3 showed echo services and 2 ssl services so i ran the ncat command to them individually and only 1 returned the proper keys for the next level

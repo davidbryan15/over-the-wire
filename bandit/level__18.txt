@@ -1,0 +1,14 @@
+so someone add a logout script in bashrc so when someon tries to ssh into bandit18, they get logged out
+
+
+turns out that when you ssh it starts a PTY automatically and that throws the user into an interactive shell. the shell
+is designated per user from /etc/passwd
+
+Naturally, i wondered if there was a way to send a command through ssh without logging in but i have only done this with docker so was not sure about it here
+
+turns out i can, using the -T option to negate starting a TTY session
+
+so i used:
+    `ssh -T user@ip -p 2220 "cat readme"`
+
+i also knew that readme should work because the terminal throws you in `~` which is the user home dir
